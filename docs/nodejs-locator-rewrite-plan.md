@@ -2,6 +2,9 @@
 
 Scope locked in [rewrite-scope.md](rewrite-scope.md): replace `_GenerateLocator_V02.php` only.
 
+Required constants and sources: [v02-required-constants.md](v02-required-constants.md).  
+Env template: [`.env.example`](../.env.example).
+
 Fixtures ready under [`fixtures/`](../fixtures/README.md). Do **not** import from `Legacy/`; read examples for comparison only.
 
 ---

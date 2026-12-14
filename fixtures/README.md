@@ -30,11 +30,19 @@ Other response fields are unused by V02 but kept for contract fidelity.
 
 Upstream POST body shape expected by `_GenerateLocator_V02.php`.
 
-Path strings follow Classic ASP `config.asp` style (`CREATE_*_LOCATOR_PATH` with UNC). Production hostnames are redacted there; samples use placeholders.
+| File | Notes |
+|------|--------|
+| `GenerateLocator_V02.sample.json` | Placeholder UNC `\\server\share\locator\` |
+| `GenerateLocator_V02.partial-avid-only.json` | Empty paths skip writers |
+| `GenerateLocator_V02.from-config-asp.reconstructed.json` | Reconstructed from V02 field names + V02 comment UNC (`\\172.16.4.244\prod_share\test\Locator\`) |
+| `ASP_POST_PROVENANCE.md` | Why there is no live ASP capture yet; how to replace |
 
-Empty string path → that NLE writer is skipped (see `GenerateLocator_V02.partial-avid-only.json`).
+Empty string path → that NLE writer is skipped.
 
-## Not captured
+Constant / path mapping: [`docs/v02-required-constants.md`](../docs/v02-required-constants.md).  
+Env template (known ECSS hosts + masked `CREATE_*` slots): [`.env.example`](../.env.example).
 
-- Exact Classic ASP caller source that builds the POST (not in this repo).
-- Production UNC share names (masked as `********` in `Legacy/CONFIG/config.asp`).
+## Not captured (live)
+
+- Classic ASP caller source that builds the POST (not in this repo).
+- Production UNC / `CREATE_LOCATOR_API` hostnames (still `********` in `Legacy/CONFIG/config.asp`).

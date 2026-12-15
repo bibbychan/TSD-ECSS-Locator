@@ -29,8 +29,10 @@ jobs:
           dotnet-version: '10.0.x'
           cache: false
 
+      # Offline feed (.nuget/offline-feed) is committed so restore works when
+      # the Docker runner cannot reach api.nuget.org (NU1301 Connection refused).
       - name: Restore
-        run: dotnet restore TSD-ECSS-Locator.slnx
+        run: dotnet restore TSD-ECSS-Locator.slnx --source ./.nuget/offline-feed
 
       - name: Build
         run: dotnet build TSD-ECSS-Locator.slnx --no-restore -c Release
@@ -42,6 +44,7 @@ jobs:
           -c Release
           --logger "trx;LogFileName=tests.trx"
           --results-directory TestResults
+
 
       - name: Upload test results
         if: always()

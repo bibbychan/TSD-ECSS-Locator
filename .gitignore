@@ -1,6 +1,10 @@
 ## .NET
 bin/
 obj/
+.nuget/offline/
+.nuget/test-packages/
+# Keep committed air-gapped feed for self-hosted CI without nuget.org:
+# .nuget/offline-feed/
 [Bb]uild/
 [Ll]og/
 [Ll]ogs/

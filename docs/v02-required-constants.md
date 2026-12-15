@@ -14,7 +14,7 @@ Gap status:
 |-----|--------|
 | ECSS JSON samples | Filled — see [`fixtures/ecss/`](../fixtures/ecss/) |
 | Upstream ASP POST instance | Reconstructed — see [`fixtures/locator-request/`](../fixtures/locator-request/); live ASP capture still unavailable (no caller source in repo) |
-| Production UNC / Locator URL | Partially known — ECSS hosts are plaintext in PHP; `CREATE_*` hosts remain masked in `config.asp` — see [`.env.example`](../.env.example) |
+| Production UNC / Locator URL | Partially known — ECSS hosts are plaintext in PHP; `CREATE_*` hosts remain masked in `config.asp` — see [`.env.example`](../.env.example) and [`appsettings.Example.json`](../appsettings.Example.json) |
 
 ---
 
@@ -121,10 +121,12 @@ flowchart TB
 
 ---
 
-## Node rewrite mapping
+## .NET rewrite mapping
 
-| Category | Node approach |
-|----------|---------------|
-| Hardcoded hosts / FPS / labels | Env + code defaults (see `.env.example`) |
-| POST paths / DFN / JobID | Request body (ASP unchanged) |
+| Category | .NET Locator approach |
+|----------|------------------------|
+| Hardcoded hosts / FPS / labels | `appsettings` / env defaults (see `.env.example`, `appsettings.Example.json`) |
+| POST paths / DFN / JobID | Request body (ASP unchanged); UNC → Linux via `PathMaps` |
 | ECSS payloads | Live CTFAPI; mock with `fixtures/ecss/` in tests |
+
+Rewrite plan: [dotnet-locator-rewrite-plan.md](dotnet-locator-rewrite-plan.md).

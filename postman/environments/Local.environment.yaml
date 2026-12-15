@@ -1,0 +1,27 @@
+name: Local
+values:
+  - key: baseUrl
+    value: 'http://localhost:8080'
+    enabled: true
+    type: default
+    description: .NET Locator service base URL (ASPNETCORE_URLS / appsettings)
+  - key: legacyLocatorUrl
+    value: 'http://localhost/LOCATORAPI/_GenerateLocator_V02.php'
+    enabled: true
+    type: default
+    description: Legacy IIS Locator URL for side-by-side comparison (masked host in config.asp)
+  - key: dfn
+    value: '3000655617'
+    enabled: true
+    type: default
+    description: Sample Digital File Number (matches fixtures/ecss)
+  - key: jobId
+    value: 'postman-local-job'
+    enabled: true
+    type: default
+    description: Correlation JobID for the request
+  - key: locatorPath
+    value: '/tmp/locator/'
+    enabled: true
+    type: default
+    description: Writable Linux root for local runs; must end with / (or use UNC that PathMaps remaps)

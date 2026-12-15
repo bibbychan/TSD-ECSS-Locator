@@ -1,0 +1,38 @@
+$kind: http-example
+name: all systems success
+request:
+  url: '{{baseUrl}}/_GenerateLocator_V02'
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json;charset=utf-8
+    - key: Accept
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "DFN": "3000655617",
+        "JobID": "fixture-job-3000655617",
+        "SobeyLocatorPath": "\\\\server\\share\\locator\\",
+        "AvidLocatorPath": "\\\\server\\share\\locator\\",
+        "PremiereLocatorPath": "\\\\server\\share\\locator\\",
+        "DaVinciLocatorPath": "\\\\server\\share\\locator\\"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "JobID": "fixture-job-3000655617",
+        "DaVinciStatus": "0",
+        "PremiereStatus": "0",
+        "AvidStatus": "0",
+        "SobeyStatus": "0"
+      }
+order: 1000

@@ -1,6 +1,6 @@
 # Fixtures
 
-Captured / reconstructed inputs for Node.js rewrite and golden-file tests.
+Captured / reconstructed inputs for the .NET Locator rewrite and golden-file tests.
 
 ## `ecss/`
 
@@ -40,7 +40,10 @@ Upstream POST body shape expected by `_GenerateLocator_V02.php`.
 Empty string path → that NLE writer is skipped.
 
 Constant / path mapping: [`docs/v02-required-constants.md`](../docs/v02-required-constants.md).  
-Env template (known ECSS hosts + masked `CREATE_*` slots): [`.env.example`](../.env.example).
+Env template (known ECSS hosts + masked `CREATE_*` slots): [`.env.example`](../.env.example).  
+OpenAPI / Postman contract: [`postman/specs/locator/openapi.yaml`](../postman/specs/locator/openapi.yaml).  
+Rewrite plan: [`docs/dotnet-locator-rewrite-plan.md`](../docs/dotnet-locator-rewrite-plan.md).  
+Path maps (UNC→Linux): [`appsettings.Example.json`](../appsettings.Example.json).
 
 ## Not captured (live)
 

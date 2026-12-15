@@ -1,0 +1,39 @@
+$kind: http-request
+description: |
+  ASP-compatible `POST /_GenerateLocator_V02`.
+
+  - Body fields match `_GenerateLocator_V02.php`
+  - Empty `*LocatorPath` skips that NLE writer
+  - Paths should end with `\` (PHP concatenates `SOBEY` / `AVID` / …)
+  - OpenAPI: `postman/specs/locator/openapi.yaml`
+url: '{{baseUrl}}/_GenerateLocator_V02'
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json;charset=utf-8
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "DFN": "{{dfn}}",
+      "JobID": "{{jobId}}",
+      "SobeyLocatorPath": "{{locatorPath}}",
+      "AvidLocatorPath": "{{locatorPath}}",
+      "PremiereLocatorPath": "{{locatorPath}}",
+      "DaVinciLocatorPath": "{{locatorPath}}"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('status is 200', function () {
+        pm.response.to.have.status(200);
+      });
+      const body = pm.response.json();
+      pm.test('JobID echoes request', function () {
+        pm.expect(body.JobID).to.eql(pm.environment.get('jobId') || 'postman-local-job');
+      });
+examples: './.resources/Generate Locator V02.resources/examples'
+order: 1000

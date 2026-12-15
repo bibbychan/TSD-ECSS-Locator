@@ -1,9 +1,15 @@
 # 測試說明
 
-單元／golden-file 測試改由 **xUnit** 專案承載（見 [dotnet-locator-rewrite-plan.md](../docs/dotnet-locator-rewrite-plan.md)）：
+單元／golden-file 測試由 **xUnit** 專案承載：
 
-- `src/Tsd.Ecss.Locator.Tests/`（實作階段建立）
+```bash
+dotnet test TSD-ECSS-Locator.slnx -c Release
+```
 
-API 契約／smoke 測試在 `postman/`（Clapper 式布局），不在此目錄。
+專案路徑：`src/Tsd.Ecss.Locator.Tests/`
 
-本目錄僅保留說明，避免舊 Node `node:test` 路徑誤導。
+- `TimecodeTests` / `PathMapperTests` / `WriterGoldenTests` / `GenerateLocatorTests`
+- 預期輸出：`TestData/expected/`（committed；**不**依賴 `Legacy/`）
+- ECSS fixtures：repo `fixtures/ecss/`（測試專案會複製到輸出目錄）
+
+API 契約／smoke：`postman/`（Clapper 式布局）。

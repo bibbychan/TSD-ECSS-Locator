@@ -4,6 +4,8 @@
 
 Stack: **.NET 10 LTS** + ASP.NET Core Minimal APIs, running on **Linux**. See [dotnet-locator-rewrite-plan.md](dotnet-locator-rewrite-plan.md).
 
+**CI:** GitHub Actions on self-hosted Docker runner (`runs-on: [self-hosted, linux, x64, clean]`) — build + test. See [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
+
 ## In scope
 
 - HTTP endpoint accepting the same JSON body (`DFN`, four locator paths, `JobID`)

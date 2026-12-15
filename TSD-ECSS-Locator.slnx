@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tsd.Ecss.Locator.Tests/Tsd.Ecss.Locator.Tests.csproj" />
+    <Project Path="src/Tsd.Ecss.Locator/Tsd.Ecss.Locator.csproj" />
+  </Folder>
+</Solution>

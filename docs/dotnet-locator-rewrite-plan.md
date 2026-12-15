@@ -142,25 +142,26 @@ appsettings.Example.json
 
 ## 實作順序
 
-1. Postman OpenAPI + collection 骨架（本分支已完成）  
-2. `dotnet new web`（.NET 10）+ OpenAPI；對齊 `POST /_GenerateLocator_V02`  
-3. Timecode + xUnit  
-4. 四個 Writers + golden 測試  
-5. `EcssClient`（`HttpClient` failover；可選 live smoke）  
-6. `PathMapping` + `GenerateLocator` + 整合測試  
-7. Linux 容器／掛載驗證 + Postman Local smoke  
+1. [x] Postman OpenAPI + collection 骨架  
+2. [x] `dotnet new web`（.NET 10）Minimal API；`POST /_GenerateLocator_V02`  
+3. [x] Timecode + xUnit  
+4. [x] 四個 Writers + golden 測試（`TestData/expected/`）  
+5. [x] `EcssClient`（`HttpClient` failover）  
+6. [x] `PathMapping` + `GenerateLocator` + 整合測試  
+7. [x] CI：self-hosted Docker runner（`self-hosted, linux, x64, clean`）  
+8. [ ] Linux 掛載實機驗證 + Postman Local smoke（部署環境）  
 
 ---
 
 ## 相容性檢查清單
 
-- [ ] Request 欄位名不變  
-- [ ] Response 鍵：`JobID`、`SobeyStatus`、`AvidStatus`、`DaVinciStatus`、`PremiereStatus` 為字串 `"0"`／`"1"`  
-- [ ] 路徑 falsy 時跳過對應 writer  
-- [ ] Failover host 順序正確  
-- [ ] Marker 順序對齊 V02（含 SegmentEvents 在 Out 之前，即使 TC 較晚）  
-- [ ] 不從 `Legacy/` 引用實作  
-- [ ] OpenAPI ↔ Minimal API 模型 ↔ Postman collection 保持一致  
+- [x] Request 欄位名不變  
+- [x] Response 鍵：`JobID`、`SobeyStatus`、`AvidStatus`、`DaVinciStatus`、`PremiereStatus` 為字串 `"0"`／`"1"`  
+- [x] 路徑 falsy 時跳過對應 writer  
+- [x] Failover host 順序正確  
+- [x] Marker 順序對齊 V02（含 SegmentEvents 在 Out 之前，即使 TC 較晚）  
+- [x] 不從 `Legacy/` 引用實作  
+- [x] OpenAPI（Postman）↔ Minimal API 模型對齊  
 - [ ] UNC→mount 對照在 Linux 部署環境驗證通過  
 
 ---

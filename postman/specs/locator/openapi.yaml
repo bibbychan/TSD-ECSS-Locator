@@ -1,0 +1,152 @@
+openapi: 3.1.0
+info:
+  title: TSD-ECSS Locator API
+  version: 0.1.0
+  summary: NLE locator file generation service
+  description: |
+    Contract draft for the .NET 10 (LTS) rewrite of `Legacy/EcssLocatorApi/_GenerateLocator_V02.php`
+    (ASP.NET Core Minimal APIs on Linux).
+
+    ## Behaviour
+
+    - Accept JSON body from Classic ASP (`CREATE_LOCATOR_API`)
+    - Call ECSS CTFAPI `GetDigitalFileInformation` then `GetMaterialCueSheet`
+    - Write SOBEY / AVID / DAVINCI / PREMIERE files under each path (skip when path empty)
+    - Map Windows UNC paths to Linux mounts via `PathMaps` when needed
+    - Respond with `JobID` and per-system status `"0"` (rename ok) or `"1"` (fail)
+
+    ## Behaviour sources
+
+    - `docs/rewrite-scope.md`
+    - `docs/v02-required-constants.md`
+    - `docs/dotnet-locator-rewrite-plan.md`
+    - `fixtures/ecss/`
+    - `fixtures/locator-request/`
+  contact:
+    name: TSD-ECSS Locator
+  license:
+    name: Proprietary
+
+servers:
+  - url: '{baseUrl}'
+    description: Local / test base URL
+    variables:
+      baseUrl:
+        default: http://localhost:8080
+
+tags:
+  - name: generate
+    description: Generate locator files for NLE systems
+
+paths:
+  /_GenerateLocator_V02:
+    post:
+      operationId: generateLocatorV02
+      tags: [generate]
+      summary: Generate locator files (V02)
+      description: |
+        ASP-compatible path matching `CREATE_LOCATOR_API` filename style.
+
+        Empty string paths skip that writer. Missing `DFN` yields little/no work
+        (legacy PHP checks `!empty($DFN)`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateLocatorRequest'
+            examples:
+              allSystems:
+                summary: All four NLE paths enabled
+                value:
+                  DFN: '3000655617'
+                  JobID: 'fixture-job-3000655617'
+                  SobeyLocatorPath: '\\\\server\\share\\locator\\'
+                  AvidLocatorPath: '\\\\server\\share\\locator\\'
+                  PremiereLocatorPath: '\\\\server\\share\\locator\\'
+                  DaVinciLocatorPath: '\\\\server\\share\\locator\\'
+              avidOnly:
+                summary: Avid only
+                value:
+                  DFN: '3000641809'
+                  JobID: 'fixture-job-avid-only'
+                  SobeyLocatorPath: ''
+                  AvidLocatorPath: '\\\\server\\share\\locator\\'
+                  PremiereLocatorPath: ''
+                  DaVinciLocatorPath: ''
+      responses:
+        '200':
+          description: |
+            Legacy PHP always returns HTTP 200 with a JSON body.
+            Per-system outcome is carried in `*Status` fields (`"0"` / `"1"`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenerateLocatorResponse'
+              examples:
+                allOk:
+                  summary: All enabled writers succeeded
+                  value:
+                    JobID: 'fixture-job-3000655617'
+                    DaVinciStatus: '0'
+                    PremiereStatus: '0'
+                    AvidStatus: '0'
+                    SobeyStatus: '0'
+                ecssFail:
+                  summary: ECSS failure — enabled writers reported as failed
+                  value:
+                    JobID: 'fixture-job-3000655617'
+                    DaVinciStatus: '1'
+                    PremiereStatus: '1'
+                    AvidStatus: '1'
+                    SobeyStatus: '1'
+
+components:
+  schemas:
+    GenerateLocatorRequest:
+      type: object
+      required:
+        - DFN
+      properties:
+        DFN:
+          type: string
+          description: Digital File Number
+          examples:
+            - '3000655617'
+        JobID:
+          type: string
+          description: Caller correlation id; echoed in the response
+        SobeyLocatorPath:
+          type: string
+          description: UNC/root path ending with `\`; empty skips Sobey
+        AvidLocatorPath:
+          type: string
+          description: UNC/root path ending with `\`; empty skips Avid
+        PremiereLocatorPath:
+          type: string
+          description: UNC/root path ending with `\`; empty skips Premiere
+        DaVinciLocatorPath:
+          type: string
+          description: UNC/root path ending with `\`; empty skips DaVinci
+      additionalProperties: false
+    GenerateLocatorResponse:
+      type: object
+      required:
+        - JobID
+      properties:
+        JobID:
+          type: string
+        SobeyStatus:
+          type: string
+          enum: ['0', '1']
+          description: Present only when Sobey path was enabled
+        AvidStatus:
+          type: string
+          enum: ['0', '1']
+        PremiereStatus:
+          type: string
+          enum: ['0', '1']
+        DaVinciStatus:
+          type: string
+          enum: ['0', '1']
+      additionalProperties: false

@@ -1,0 +1,24 @@
+---
+description: Legacy folder is read-only reference material; never modify it or import from it
+alwaysApply: true
+---
+
+# Legacy Folder: Read-Only Reference
+
+`Legacy/` holds the previous-generation PHP implementation and sample output files.
+Treat it as reference material only.
+
+## Allowed
+- Read files to understand behaviour, API contracts, and output formats.
+- Use `Legacy/LocatorOutputFileExample/` as the format baseline when comparing output.
+
+## Forbidden
+- Never create, edit, rename, move, or delete anything under `Legacy/`.
+- New code must never `require`, `include`, or `import` files from `Legacy/`.
+  Reimplement the behaviour instead of reusing the files.
+
+## Reference Map
+- `ECSSAPICALL2.php`: ECSS API POST with host failover
+- `_GenerateLocator_V02.php`: main locator generation flow (SOBEY / AVID / DAVINCI / PREMIERE)
+- `Timecode.php`: timecode <-> frame conversion
+- `LocatorOutputFileExample/`: expected output per NLE system
